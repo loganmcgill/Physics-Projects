@@ -39,9 +39,11 @@ omega = sol.y[1]
 #plt.ylabel("Omega (rad/s)")
 #plt.show()
 
+# Define the cartesian coodrinates for the angular displacement
 x = L * np.sin(theta)
 y = -L * np.cos(theta)
 
+# Create the plot for the pendulum
 fig, ax = plt.subplots()
 ax.set_xlabel("x")
 ax.set_ylabel("y")
@@ -49,16 +51,18 @@ ax.set_xlim(-(1.25 * L),(1.25 * L) )
 ax.set_ylim(-(1.25 * L), (1.25 * L))
 
 ax.set_aspect("equal")
-bob, = ax.plot([], [], "o--")
+bob, = ax.plot([], [], "o--") # This makes the visual bob
 
+# These are the variables which will update on the screen
 live = ax.text(0.05, 0.95, "", transform = ax.transAxes, va = "top")
-
+# These are the labes for the initial values
 ax.text(0.95, 0.95, rf"$\theta_0$ = {theta0*(180/np.pi):0.1f}$^\circ$",
     transform = ax.transAxes, va = "top", ha = "right", fontsize = 8)
 
 ax.text(0.95, 0.90, rf"$\omega_0$ = {omega0*(180/np.pi):0.1f} $\frac{{deg}}{{s}}$",
     transform = ax.transAxes, va = "top", ha = "right", fontsize = 8)
 
+# The function which updates the position of the bob, and subsequently the labels for t, theta and omega
 def update(i):
     bob.set_data([0, x[i]], [0, y[i]])
     live.set_text(f"t: {t[i]:.2f} s" "\n"
@@ -66,6 +70,6 @@ def update(i):
                   rf"$\omega$ = {omega[i]*(180/np.pi):0.1f} $\frac{{deg}}{{s}}$" 
                   )
     return bob, live
-
+# Animating function
 anim = FuncAnimation(fig, update, frames = len(t), interval = 1000*(t[1]-t[0]))
 plt.show()
